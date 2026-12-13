@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name="OrangeHRMSuite">
+    <test name="OrangeHRMTest">
+        <classes>
+            <class name="org.orangehrmtest.DummyTest"></class>
+            <class name="org.orangehrmtest.DummyTest2"></class>
+        </classes>
+    </test>
+</suite>
