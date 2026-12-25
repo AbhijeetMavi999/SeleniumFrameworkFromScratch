@@ -3,10 +3,13 @@ package org.orangehrmtest;
 import org.orangehrm.base.BaseClass;
 import org.orangehrm.pages.HomePage;
 import org.orangehrm.pages.LoginPage;
+import org.orangehrm.listeners.TestListener;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+@Listeners(TestListener.class)
 public class LoginPageTest extends BaseClass {
 
     private LoginPage loginPage;

@@ -1,5 +1,6 @@
 package org.orangehrm.actiondriver;
 
+import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -10,6 +11,7 @@ import org.orangehrm.base.BaseClass;
 
 import java.time.Duration;
 
+@Slf4j
 public class ActionDriver {
 
     private final WebDriver driver;
@@ -26,6 +28,7 @@ public class ActionDriver {
         try {
             wait.until(ExpectedConditions.elementToBeClickable(by));
         } catch (org.openqa.selenium.TimeoutException e) {
+            log.warn("Timed out waiting for element to be clickable: {}", by, e);
             throw new org.openqa.selenium.TimeoutException("Element not clickable: " + by, e);
         }
     }
@@ -35,22 +38,26 @@ public class ActionDriver {
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(by));
         } catch (org.openqa.selenium.TimeoutException e) {
+            log.warn("Timed out waiting for element to be visible: {}", by, e);
             throw new org.openqa.selenium.TimeoutException("Element not visible: " + by, e);
         }
     }
 
     public void click(By by) {
+        log.debug("Clicking element: {}", by);
         waitForElementToBeClickable(by);
         driver.findElement(by).click();
     }
 
     public void enterText(By by, String value) {
+        log.debug("Entering text in element: {}", by);
         waitForElementToBeVisible(by);
         driver.findElement(by).clear();
         driver.findElement(by).sendKeys(value);
     }
 
     public String getText(By by) {
+        log.debug("Reading text from element: {}", by);
         waitForElementToBeVisible(by);
         return driver.findElement(by).getText();
     }
@@ -59,15 +66,16 @@ public class ActionDriver {
         waitForElementToBeVisible(by);
         String actualValue = driver.findElement(by).getText();
         if (actualValue.equals(expectedValue)) {
-            System.out.println("Values are matching");
+            log.debug("Text matched for element: {}", by);
             return true;
         } else {
-            System.out.println("Values are not matching");
+            log.warn("Text did not match for element: {}", by);
             return false;
         }
     }
 
     public boolean isDisplayed(By by) {
+        log.debug("Checking visibility of element: {}", by);
         waitForElementToBeVisible(by);
         return driver.findElement(by).isDisplayed();
     }
@@ -77,9 +85,9 @@ public class ActionDriver {
             wait.withTimeout(Duration.ofSeconds(timeOutInSec)).until(
                     (WebDriver -> ((JavascriptExecutor) WebDriver)
                             .executeScript("return document.readyState").equals("complete")));
-            System.out.println("Page loaded successfully");
+            log.debug("Page loaded successfully");
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Timed out waiting for page load", e);
         }
     }
 
@@ -89,7 +97,7 @@ public class ActionDriver {
             WebElement element = driver.findElement(by);
             js.executeScript("argument[0], scrollIntoView(true)", element);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Failed to scroll to element: {}", by, e);
         }
     }
 }
